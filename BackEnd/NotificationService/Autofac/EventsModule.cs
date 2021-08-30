@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Autofac;
 using EventBus.Abstractions;
-using NotificationService.Handlers;
+using NotificationService.EventHandlers;
 using Module = Autofac.Module;
 
 namespace NotificationService.Autofac

@@ -7,11 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="ClientProtos\location_repo.proto" />
     <None Remove="ClientProtos\notification.proto" />
     <None Remove="ClientProtos\user_repo.proto" />
   </ItemGroup>
 
   <ItemGroup>
+    <Protobuf Include="ClientProtos\location_repo.proto" GrpcServices="Client" />
     <Protobuf Include="ClientProtos\notification.proto" GrpcServices="Client" />
     <Protobuf Include="ClientProtos\user_repo.proto" GrpcServices="Client" />
     <Protobuf Include="Protos\greet.proto" GrpcServices="Server" />
