@@ -12,6 +12,6 @@ namespace UserRepoService.Models
 
         public UserRepoContext() => Database.EnsureCreated();
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-            => optionsBuilder.UseNpgsql("Host=91.219.60.8;Port=5432;Database=usersdb;Username=root;Password=root");
+            => optionsBuilder.UseNpgsql("Host=91.219.60.8;Port=5432;Database=repousersdb;Username=root;Password=root");
     }
 }
