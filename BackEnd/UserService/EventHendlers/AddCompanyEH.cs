@@ -24,7 +24,7 @@ namespace UserService.EventHendlers
         {
             Console.WriteLine(@event.Name);
             //@event.ResponseReceivedEvent.Set();
-            _userRepoService.AddCompany(@event.Owner, @event.Guid);
+            _userRepoService.AddCompany(@event.Owner, @event.Guid, @event.Name);
             return Task.FromResult(0);
         }
     }
