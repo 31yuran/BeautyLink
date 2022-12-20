@@ -11,10 +11,10 @@ namespace UserService.EventHandlers
 {
     public class AddCompanyEH : IIntegrationEventHandler<AddCompanyEvent>
     {
-        private readonly ILogger<AddCompanyEvent> _logger;
+        private readonly ILogger<AddCompanyEH> _logger;
         private readonly IUserRepoService _userRepoService;
 
-        public AddCompanyEH(ILogger<AddCompanyEvent> logger, IUserRepoService userRepoService)
+        public AddCompanyEH(ILogger<AddCompanyEH> logger, IUserRepoService userRepoService)
         {
             _logger = logger;
             _userRepoService = userRepoService;
