@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+import "mobile_api.proto";
+
+option csharp_namespace = "AuthService.Protos";
+
+package auth;
+
+service Auth {
+  rpc Register (mobileApi.RegisterRequest) returns (mobileApi.RegisterReply);
+  rpc Login (mobileApi.LoginRequest) returns (mobileApi.LoginReply);
+  rpc GoogleLogin (mobileApi.GoogleLoginRequest) returns (mobileApi.GoogleLoginReply);
+  rpc Logout (mobileApi.LogoutRequest) returns (mobileApi.LogoutReply);
+  rpc ChangePassword (mobileApi.ChangePasswordRequest) returns (mobileApi.ChangePasswordReply);
+}
