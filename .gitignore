@@ -371,3 +371,16 @@ FodyWeavers.xsd
 BackEnd/NotificationService/beautylinkKey.json
 BackEnd/NotificationService/serviceAccountKey.json
 
+# Vite / Node / FrontEnd
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dist/
+dist-ssr/
+*.local
+.idea/
+.DS_Store
+*.sw?
+
