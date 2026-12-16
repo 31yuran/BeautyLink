@@ -1,15 +1,87 @@
 syntax = "proto3";
 
-import "mobile_api.proto";
-
 option csharp_namespace = "AuthService.Protos";
 
 package auth;
 
 service Auth {
-  rpc Register (mobileApi.RegisterRequest) returns (mobileApi.RegisterReply);
-  rpc Login (mobileApi.LoginRequest) returns (mobileApi.LoginReply);
-  rpc GoogleLogin (mobileApi.GoogleLoginRequest) returns (mobileApi.GoogleLoginReply);
-  rpc Logout (mobileApi.LogoutRequest) returns (mobileApi.LogoutReply);
-  rpc ChangePassword (mobileApi.ChangePasswordRequest) returns (mobileApi.ChangePasswordReply);
+  rpc Register (RegisterRequest) returns (RegisterReply);
+  rpc Login (LoginRequest) returns (LoginReply);
+  rpc GoogleLogin (GoogleLoginRequest) returns (GoogleLoginReply);
+  rpc Logout (LogoutRequest) returns (LogoutReply);
+  rpc ChangePassword (ChangePasswordRequest) returns (ChangePasswordReply);
+}
+
+message RegisterRequest {
+  string name = 1;
+  string surname = 2;
+  string email = 3;
+  string password = 4;
+  string passwordConfirmation = 5;
+}
+
+message AuthUser {
+  int32 id = 1;
+  string name = 2;
+  string surname = 3;
+  string email = 4;
+  string login = 5;
+  string role = 6;
+}
+
+message LoginRequest {
+  string login = 1;
+  string password = 2;
+}
+
+message LoginReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
+  AuthUser user = 3;
+  string token = 4;
+  string refreshToken = 5;
+  string expireAt = 6;
+}
+
+message GoogleLoginRequest {
+  string idToken = 1;
+}
+
+message GoogleLoginReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
+  AuthUser user = 3;
+  string token = 4;
+  string refreshToken = 5;
+  string expireAt = 6;
+}
+
+message RegisterReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
+  AuthUser user = 3;
+  string token = 4;
+  string refreshToken = 5;
+  string expireAt = 6;
+}
+
+message LogoutRequest {
+  string refreshToken = 1;
+}
+
+message ChangePasswordRequest {
+  int32 userId = 1;
+  string currentPassword = 2;
+  string newPassword = 3;
+  string confirmNewPassword = 4;
+}
+
+message ChangePasswordReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
+}
+
+message LogoutReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
 }

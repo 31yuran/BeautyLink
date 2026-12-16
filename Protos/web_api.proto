@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+import "auth.proto";
+
+option csharp_namespace = "WebApiGetway.Protos";
+
+package webApi;
+
+service WebApi {
+  //AuthService
+  rpc ApiRegister(auth.RegisterRequest) returns (auth.RegisterReply);
+  rpc ApiLogin(auth.LoginRequest) returns (auth.LoginReply);
+  rpc ApiGoogleLogin(auth.GoogleLoginRequest) returns (auth.GoogleLoginReply);
+  rpc ApiLogout(auth.LogoutRequest) returns (auth.LogoutReply);
+  rpc ApiChangePassword(auth.ChangePasswordRequest) returns (auth.ChangePasswordReply);
+}

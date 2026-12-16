@@ -1,5 +1,6 @@
 syntax = "proto3";
 
+import "auth.proto";
 //import "msg.proto";
 //import "user.proto";
 //import "notification.proto";
@@ -20,11 +21,11 @@ service MobileApi {
 	rpc ApiDelUser(DelUserRequest ) returns (DelUserReply );
 
 	//AuthService
-	rpc ApiRegister(RegisterRequest ) returns (RegisterReply );
-	rpc ApiLogin(LoginRequest ) returns (LoginReply );
-	rpc ApiGoogleLogin(GoogleLoginRequest ) returns (GoogleLoginReply );
-	rpc ApiLogout(LogoutRequest ) returns (LogoutReply );
-	rpc ApiChangePassword(ChangePasswordRequest ) returns (ChangePasswordReply );
+	rpc ApiRegister(auth.RegisterRequest ) returns (auth.RegisterReply );
+	rpc ApiLogin(auth.LoginRequest ) returns (auth.LoginReply );
+	rpc ApiGoogleLogin(auth.GoogleLoginRequest ) returns (auth.GoogleLoginReply );
+	rpc ApiLogout(auth.LogoutRequest ) returns (auth.LogoutReply );
+	rpc ApiChangePassword(auth.ChangePasswordRequest ) returns (auth.ChangePasswordReply );
 
    //CompanyService
    rpc AddCompany(AddCompanyRequest) returns (AddCompanyReply);
@@ -124,80 +125,6 @@ message DelUserReply {
 }
 //================================
 
-//=== AuthService ==================
-message RegisterRequest {
-  string name = 1;
-  string surname = 2;
-  string email = 3;
-  string password = 4;
-  string passwordConfirmation = 5;
-}
-
-message AuthUser {
-  int32 id = 1;
-  string name = 2;
-  string surname = 3;
-  string email = 4;
-  string login = 5;
-  string role = 6;
-}
-
-message LoginRequest {
-  string login = 1;
-  string password = 2;
-}
-
-message LoginReply {
-  bool isSuccess = 1;
-  string errorMessage = 2;
-  AuthUser user = 3;
-  string token = 4;
-  string refreshToken = 5;
-  string expireAt = 6;
-}
-
-message GoogleLoginRequest {
-  string idToken = 1;
-}
-
-message GoogleLoginReply {
-  bool isSuccess = 1;
-  string errorMessage = 2;
-  AuthUser user = 3;
-  string token = 4;
-  string refreshToken = 5;
-  string expireAt = 6;
-}
-
-message RegisterReply {
-  bool isSuccess = 1;
-  string errorMessage = 2;
-  AuthUser user = 3;
-  string token = 4;
-  string refreshToken = 5;
-  string expireAt = 6;
-}
-message LogoutRequest {
-  string refreshToken = 1;
-}
-
-message ChangePasswordRequest {
-  int32 userId = 1;
-  string currentPassword = 2;
-  string newPassword = 3;
-  string confirmNewPassword = 4;
-}
-
-message ChangePasswordReply {
-  bool isSuccess = 1;
-  string errorMessage = 2;
-}
-
-message LogoutReply {
-  bool isSuccess = 1;
-  string errorMessage = 2;
-}
-//=================================
 
 //== CompanyService =============
 message CompanyReply {
