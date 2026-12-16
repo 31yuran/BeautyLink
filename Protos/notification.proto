@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "mobile_api.proto";
+
+option csharp_namespace = "NotificationService.Protos";
+
+package notification;
+
+service Notification{
+	rpc SendNotification(mobileApi.SendNotificationRequest) returns (mobileApi.SendNotificationReply);
+	rpc FindLastGetMessage(mobileApi.FindLastGetMessageRequest) returns (mobileApi.FindLastGetMessageReply);
+}
+
+

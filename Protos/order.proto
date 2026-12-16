@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "mobile_api.proto";
+
+option csharp_namespace = "OrderService.Protos";
+
+package order;
+
+service Order {
+  rpc AddOrder(mobileApi.AddOrderRequest ) returns (mobileApi.AddOrderReply);
+  rpc GetOrders (mobileApi.GetOrdersRequest) returns (mobileApi.GetOrdersReply);
+  rpc GetOrder (mobileApi.GetOrderRequest) returns (mobileApi.GetOrderReply);
+  rpc DelOrder (mobileApi.DelOrderRequest) returns (mobileApi.DelOrderReply);
+}

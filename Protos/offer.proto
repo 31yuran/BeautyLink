@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "mobile_api.proto";
+
+option csharp_namespace = "OfferService.Protos";
+
+package offer;
+
+service Offer {
+  rpc AddOffer(mobileApi.AddOfferRequest ) returns (mobileApi.AddOfferReply);
+  rpc GetOffers (mobileApi.GetOffersRequest) returns (mobileApi.GetOffersReply);
+  rpc GetOffer (mobileApi.GetOfferRequest) returns (mobileApi.GetOfferReply);
+  rpc DelOffer (mobileApi.DelOfferRequest) returns (mobileApi.DelOfferReply);
+}
