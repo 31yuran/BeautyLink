@@ -366,3 +366,8 @@ MigrationBackup/
 FodyWeavers.xsd
 
 #BackEndKrey/
+
+# Local Firebase / Google Cloud service account keys
+BackEnd/NotificationService/beautylinkKey.json
+BackEnd/NotificationService/serviceAccountKey.json
+
