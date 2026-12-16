@@ -188,13 +188,13 @@ BackEnd/
 │   ├── Models/             # ContextBase<T>, EntityBase, RefBase<T>
 │   └── Sevices/            # Generic RepoServiceBase<T> implementation
 ├── BackEndKrey/            # Ready-to-use Kreya workspace for gRPC testing
-├── docker-compose.yml      # Orchestration file for containers, networks, and volumes
-├── docker-compose.override.yml
 ├── servers.json            # Auto-registration config for PostgreSQL in pgAdmin
 └── BackEnd.sln             # Visual Studio / .NET CLI solution file
 ```
 
 In the root folder (one level above `BackEnd/`):
+- `docker-compose.yml` & `docker-compose.override.yml` — Root orchestration for `BackEnd`, `FrontEnd`, and infrastructure (`postgres`, `rabbitmq`, `pgadmin`).
+- `.dockerignore` — Shared Docker build context exclusions.
 - `Protos/` — Single source of truth: `.proto` contracts for gRPC (`mobile_api.proto`, `user.proto`, `company.proto`, `offer.proto`, `order.proto`, `skill.proto`, `auth.proto`, `notification.proto`).
 
 ---
@@ -434,13 +434,13 @@ This is the fastest and most reliable way to spin up the entire cluster:
 
 #### 1. Prerequisites
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running (with Compose v2).
-- Ports `5050`, `5432`, `5672`, `15672`, `6000-6008` available.
+- Ports `5050`, `5173`, `5432`, `5672`, `15672`, `6000-6009` available.
 
 #### 2. Start all services
-Navigate to the `BackEnd` directory and start the build:
+Navigate to the repository root and start the build (runs `BackEnd`, `FrontEnd`, and infrastructure together):
 
 ```powershell
-cd D:\Projects\CV\BackEnd
+cd D:\Projects\BeautyLink
 docker compose up -d --build
 ```
 
@@ -472,7 +472,7 @@ docker compose down
 
 To run or debug specific microservices in Visual Studio, JetBrains Rider, or VS Code:
 
-1. **Start only the infrastructure (PostgreSQL & RabbitMQ)**:
+1. **Start only the infrastructure (PostgreSQL & RabbitMQ)** from the repository root:
    ```powershell
    docker compose up -d postgres rabbitmq pgadmin
    ```

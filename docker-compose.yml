@@ -1,8 +1,23 @@
+name: backend
+
 services:
+  frontend:
+    image: ${DOCKER_REGISTRY-}frontend
+    build:
+      context: ./FrontEnd
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:6009}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    ports:
+      - "5173:80"
+    networks:
+      - some-net
+
   mobiapigetway:
     image: ${DOCKER_REGISTRY-}mobileapigetway
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/MobileApiGetway/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -12,19 +27,20 @@ services:
       rabbitmq:
         condition: service_healthy
     ports:
-    - "6000:80"
+      - "6000:80"
     networks:
       - some-net
 
   webapigetway:
     image: ${DOCKER_REGISTRY-}webapigetway
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/WebApiGetway/Dockerfile
     environment:
       - Kestrel__Endpoints__Rest__Url=http://0.0.0.0:8080
       - Kestrel__Endpoints__Grpc__Url=http://0.0.0.0:80
       - GrpcServices__AuthService=http://authservice
+      - Cors__Origins__0=http://localhost:5173
     depends_on:
       - authservice
     ports:
@@ -36,7 +52,7 @@ services:
   userservice:
     image: ${DOCKER_REGISTRY-}userservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/UserService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -57,7 +73,7 @@ services:
   companyservice:
     image: ${DOCKER_REGISTRY-}companyservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/CompanyService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -78,7 +94,7 @@ services:
   skillservice:
     image: ${DOCKER_REGISTRY-}skillservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/SkillService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -99,7 +115,7 @@ services:
   offerservice:
     image: ${DOCKER_REGISTRY-}offerservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/OfferService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -120,7 +136,7 @@ services:
   orderservice:
     image: ${DOCKER_REGISTRY-}orderservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/OrderService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -141,7 +157,7 @@ services:
   notificationservice:
     image: ${DOCKER_REGISTRY-}notificationservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/NotificationService/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -157,12 +173,12 @@ services:
     networks:
       - some-net
     ports:
-        - "6006:80"
+      - "6006:80"
 
   authservice:
     image: ${DOCKER_REGISTRY-}authservice
     build:
-      context: ..
+      context: .
       dockerfile: BackEnd/Auth/Dockerfile
     environment:
       - ASPNETCORE_URLS=http://+:80
@@ -182,12 +198,12 @@ services:
     networks:
       - some-net
     ports:
-        - "6007:80"
+      - "6007:80"
 
   #userreposervice:
   #  image: ${DOCKER_REGISTRY-}userreposervice
   #  build:
-  #    context: ..
+  #    context: .
   #    dockerfile: BackEnd/UserRepoService/Dockerfile
   #  networks:
   #    - some-net
@@ -196,14 +212,14 @@ services:
   #locationservice:
   #  image: ${DOCKER_REGISTRY-}locationservice
   #  build:
-  #    context: ..
+  #    context: .
   #    dockerfile: BackEnd/LocationService/Dockerfile
   #  depends_on:
   #    - "rabbitmq"
   #  networks:
   #    - some-net
   #  ports:
-  #      - "6003:80"
+  #    - "6003:80"
 
   rabbitmq: # login guest:guest
     image: rabbitmq:3-management
@@ -217,14 +233,14 @@ services:
       retries: 10
       start_period: 10s
     ports:
-    - "4369:4369"
-    - "5671:5671"
-    - "5672:5672"
-    - "25672:25672"
-    - "15671:15671"
-    - "15672:15672"
+      - "4369:4369"
+      - "5671:5671"
+      - "5672:5672"
+      - "25672:25672"
+      - "15671:15671"
+      - "15672:15672"
     networks:
-        - some-net
+      - some-net
 
   postgres:
     image: postgres:17-alpine
@@ -251,7 +267,7 @@ services:
       - "5050:80"
     volumes:
       - pgadmin-data:/var/lib/pgadmin
-      - ./servers.json:/pgadmin4/servers.json:ro
+      - ./BackEnd/servers.json:/pgadmin4/servers.json:ro
     networks:
       - some-net
     depends_on:

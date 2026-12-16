@@ -1,8 +1,10 @@
-﻿**/.classpath
+**/.classpath
 **/.dockerignore
 **/.env
+**/.env.*
 **/.git
 **/.gitignore
+**/.idea
 **/.project
 **/.settings
 **/.toolstarget
@@ -14,10 +16,12 @@
 **/azds.yaml
 **/bin
 **/charts
+**/dist
+**/dist-ssr
 **/docker-compose*
 **/Dockerfile*
 **/node_modules
-**/npm-debug.log
+**/npm-debug.log*
 **/obj
 **/secrets.dev.yaml
 **/values.dev.yaml

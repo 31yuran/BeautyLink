@@ -1,7 +1,7 @@
 {
-  "name": "rest_user111",
-  "surname": "rest_user111_surname",
-  "email": "rest_user111@example.com",
-  "password": "rest_user111_pw",
-  "passwordConfirmation": "rest_user111_pw"
+  "name": "rest_user444",
+  "surname": "rest_user444_surname",
+  "email": "rest_user444@example.com",
+  "password": "rest_user444_pw",
+  "passwordConfirmation": "rest_user444_pw"
 }

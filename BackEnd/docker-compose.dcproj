@@ -4,12 +4,13 @@
     <ProjectVersion>2.1</ProjectVersion>
     <DockerTargetOS>Linux</DockerTargetOS>
     <ProjectGuid>6d6623a4-c24b-4d78-b5a1-9971f3e39880</ProjectGuid>
+    <DockerComposeBaseFilePath>..\docker-compose</DockerComposeBaseFilePath>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="docker-compose.override.yml">
-      <DependentUpon>docker-compose.yml</DependentUpon>
+    <None Include="..\docker-compose.override.yml">
+      <DependentUpon>..\docker-compose.yml</DependentUpon>
     </None>
-    <None Include="docker-compose.yml" />
-    <None Include=".dockerignore" />
+    <None Include="..\docker-compose.yml" />
+    <None Include="..\.dockerignore" />
   </ItemGroup>
 </Project>
