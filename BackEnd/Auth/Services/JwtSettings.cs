@@ -12,7 +12,7 @@ namespace Auth.Services
 
         public string Audience { get; set; } = string.Empty;
 
-        public int AccessTokenLifetimeInMinutes { get; set; } = 120;
+        public int AccessTokenLifetimeInMinutes { get; set; } = 15;
 
         public int RefreshTokenLifetimeInDays { get; set; } = 7;
     }

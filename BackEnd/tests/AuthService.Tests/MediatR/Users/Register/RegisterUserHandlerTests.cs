@@ -69,7 +69,7 @@ public class RegisterUserHandlerTests
         _userManagerMock.Setup(x => x.CreateAsync(It.IsAny<User>(), dto.Password))
             .ReturnsAsync(IdentityResult.Success);
 
-        _userManagerMock.Setup(x => x.AddToRoleAsync(It.IsAny<User>(), UserRole.Moderator.ToString()))
+        _userManagerMock.Setup(x => x.AddToRoleAsync(It.IsAny<User>(), UserRole.User.ToString()))
             .ReturnsAsync(IdentityResult.Success);
 
         _authServiceMock.Setup(x => x.CreateLoginResultAsync(It.IsAny<User>()))
@@ -81,7 +81,8 @@ public class RegisterUserHandlerTests
                 {
                     Email = dto.Email,
                     Name = dto.Name,
-                    Surname = dto.Surname
+                    Surname = dto.Surname,
+                    Role = UserRole.User
                 }
             });
 
@@ -91,8 +92,8 @@ public class RegisterUserHandlerTests
         // Assert
         result.IsSuccess.Should().BeTrue();
         result.Value.Token.Should().Be("jwt-token");
-        _userManagerMock.Verify(x => x.CreateAsync(It.IsAny<User>(), dto.Password), Times.Once);
-        _userManagerMock.Verify(x => x.AddToRoleAsync(It.IsAny<User>(), UserRole.Moderator.ToString()), Times.Once);
+        _userManagerMock.Verify(x => x.CreateAsync(It.Is<User>(u => u.Role == UserRole.User), dto.Password), Times.Once);
+        _userManagerMock.Verify(x => x.AddToRoleAsync(It.Is<User>(u => u.Role == UserRole.User), UserRole.User.ToString()), Times.Once);
     }
 
     [Fact]
@@ -149,7 +150,7 @@ public class RegisterUserHandlerTests
             .ReturnsAsync(IdentityResult.Success);
 
         var identityError = new IdentityError { Description = "Role does not exist" };
-        _userManagerMock.Setup(x => x.AddToRoleAsync(It.IsAny<User>(), UserRole.Moderator.ToString()))
+        _userManagerMock.Setup(x => x.AddToRoleAsync(It.IsAny<User>(), UserRole.User.ToString()))
             .ReturnsAsync(IdentityResult.Failed(identityError));
 
         // Act
