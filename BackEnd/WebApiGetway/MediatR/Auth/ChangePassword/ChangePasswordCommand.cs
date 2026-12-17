@@ -4,7 +4,7 @@ using WebApiGetway.Models.Auth;
 
 namespace WebApiGetway.MediatR.Auth.ChangePassword
 {
-    public record ChangePasswordCommand(ChangePasswordHttpRequest Request) : IRequest<ChangePasswordReply>;
+    public record ChangePasswordCommand(int UserId, ChangePasswordHttpRequest Request) : IRequest<ChangePasswordReply>;
 
     public class ChangePasswordHandler : IRequestHandler<ChangePasswordCommand, ChangePasswordReply>
     {
@@ -20,7 +20,7 @@ namespace WebApiGetway.MediatR.Auth.ChangePassword
             var req = command.Request;
             return await _authClient.ChangePasswordAsync(new ChangePasswordRequest
             {
-                UserId = req.UserId,
+                UserId = command.UserId,
                 CurrentPassword = req.CurrentPassword ?? string.Empty,
                 NewPassword = req.NewPassword ?? string.Empty,
                 ConfirmNewPassword = req.ConfirmNewPassword ?? string.Empty

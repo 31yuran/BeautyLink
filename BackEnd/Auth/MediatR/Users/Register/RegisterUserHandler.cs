@@ -36,6 +36,7 @@ namespace Auth.MediatR.Users.Register
 
             var user = _mapper.Map<User>(request.registerRequest);
             user.UserName = request.registerRequest.Email;
+            user.Role = UserRole.User;
             user.EnsureSecurityStamp();
 
             var result = await _userManager.CreateAsync(user, request.registerRequest.Password);
@@ -44,7 +45,7 @@ namespace Auth.MediatR.Users.Register
                 return Result.Fail<AuthResponseDto>(result.Errors.Select(e => e.Description));
             }
 
-            var roleResult = await _userManager.AddToRoleAsync(user, UserRole.Moderator.ToString());
+            var roleResult = await _userManager.AddToRoleAsync(user, UserRole.User.ToString());
             if (!roleResult.Succeeded)
             {
                 return Result.Fail<AuthResponseDto>(roleResult.Errors.Select(e => e.Description));

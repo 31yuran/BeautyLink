@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using AuthService.Protos;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -84,13 +85,20 @@ namespace WebApiGetway.Endpoints
             });
 
             group.MapPost("/change-password", async (
+                ClaimsPrincipal user,
                 ChangePasswordHttpRequest request,
                 IMediator mediator,
                 CancellationToken cancellationToken) =>
             {
-                var reply = await mediator.Send(new ChangePasswordCommand(request), cancellationToken);
+                var userIdClaim = user.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (!int.TryParse(userIdClaim, out var userId) || userId <= 0)
+                {
+                    return Results.Unauthorized();
+                }
+
+                var reply = await mediator.Send(new ChangePasswordCommand(userId, request), cancellationToken);
                 return reply.IsSuccess ? Results.Ok() : Results.BadRequest(reply.ErrorMessage);
-            });
+            }).RequireAuthorization();
 
             return group;
         }

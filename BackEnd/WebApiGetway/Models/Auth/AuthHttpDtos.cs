@@ -21,7 +21,6 @@ namespace WebApiGetway.Models.Auth
         string RefreshToken);
 
     public record ChangePasswordHttpRequest(
-        int UserId,
         string CurrentPassword,
         string NewPassword,
         string ConfirmNewPassword);
