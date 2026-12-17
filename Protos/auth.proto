@@ -9,6 +9,7 @@ service Auth {
   rpc Login (LoginRequest) returns (LoginReply);
   rpc GoogleLogin (GoogleLoginRequest) returns (GoogleLoginReply);
   rpc Logout (LogoutRequest) returns (LogoutReply);
+  rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenReply);
   rpc ChangePassword (ChangePasswordRequest) returns (ChangePasswordReply);
 }
 
@@ -84,4 +85,17 @@ message ChangePasswordReply {
 message LogoutReply {
   bool isSuccess = 1;
   string errorMessage = 2;
+}
+
+message RefreshTokenRequest {
+  string refreshToken = 1;
+}
+
+message RefreshTokenReply {
+  bool isSuccess = 1;
+  string errorMessage = 2;
+  AuthUser user = 3;
+  string token = 4;
+  string refreshToken = 5;
+  string expireAt = 6;
 }
