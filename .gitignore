@@ -384,3 +384,6 @@ dist-ssr/
 .DS_Store
 *.sw?
 
+# Plans
+plans/
+
