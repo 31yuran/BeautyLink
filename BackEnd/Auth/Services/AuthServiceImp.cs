@@ -5,6 +5,7 @@ using MediatR;
 using Auth.MediatR.Users.Login;
 using Auth.MediatR.Users.LoginGoogle;
 using Auth.MediatR.Users.Logout;
+using Auth.MediatR.Users.RefreshToken;
 using MediatR.Users.Register;
 using Auth.Models.DTO.Users;
 using Auth.Models.MediatR.Users.ChangePassword;
@@ -51,15 +52,7 @@ namespace AuthService.Services
 
                 if (result.Value.User != null)
                 {
-                    reply.User = new AuthUser
-                    {
-                        Id = result.Value.User.Id,
-                        Name = result.Value.User.Name ?? string.Empty,
-                        Surname = result.Value.User.Surname ?? string.Empty,
-                        Email = result.Value.User.Email ?? string.Empty,
-                        Login = result.Value.User.Login ?? string.Empty,
-                        Role = result.Value.User.Role.ToString()
-                    };
+                    reply.User = MapAuthUser(result.Value.User);
                 }
             }
             else
@@ -94,15 +87,7 @@ namespace AuthService.Services
 
                 if (result.Value.User != null)
                 {
-                    reply.User = new AuthUser
-                    {
-                        Id = result.Value.User.Id,
-                        Name = result.Value.User.Name ?? string.Empty,
-                        Surname = result.Value.User.Surname ?? string.Empty,
-                        Email = result.Value.User.Email ?? string.Empty,
-                        Login = result.Value.User.Login ?? string.Empty,
-                        Role = result.Value.User.Role.ToString()
-                    };
+                    reply.User = MapAuthUser(result.Value.User);
                 }
             }
             else
@@ -247,5 +232,58 @@ namespace AuthService.Services
 
             return reply;
         }
+
+        public override async Task<RefreshTokenReply> RefreshToken(RefreshTokenRequest request, ServerCallContext context)
+        {
+            _logger.LogInformation("gRPC RefreshToken request received");
+
+            if (string.IsNullOrWhiteSpace(request.RefreshToken))
+            {
+                return new RefreshTokenReply
+                {
+                    IsSuccess = false,
+                    ErrorMessage = "Refresh token is required."
+                };
+            }
+
+            var refreshDto = new RefreshTokenRequestDto
+            {
+                RefreshToken = request.RefreshToken
+            };
+
+            var result = await _mediator.Send(new RefreshTokenCommand(refreshDto), context.CancellationToken);
+
+            var reply = new RefreshTokenReply();
+
+            if (result.IsSuccess)
+            {
+                reply.IsSuccess = true;
+                reply.Token = result.Value.Token ?? string.Empty;
+                reply.RefreshToken = result.Value.RefreshToken ?? string.Empty;
+                reply.ExpireAt = result.Value.ExpireAt.ToString("o");
+
+                if (result.Value.User != null)
+                {
+                    reply.User = MapAuthUser(result.Value.User);
+                }
+            }
+            else
+            {
+                reply.IsSuccess = false;
+                reply.ErrorMessage = string.Join("; ", result.Errors.Select(e => e.Message));
+            }
+
+            return reply;
+        }
+
+        private static AuthUser MapAuthUser(UserDto user) => new()
+        {
+            Id = user.Id,
+            Name = user.Name ?? string.Empty,
+            Surname = user.Surname ?? string.Empty,
+            Email = user.Email ?? string.Empty,
+            Login = user.Login ?? string.Empty,
+            Role = user.Role.ToString()
+        };
     }
 }

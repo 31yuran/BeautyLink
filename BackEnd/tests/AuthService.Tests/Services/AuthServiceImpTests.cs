@@ -11,6 +11,7 @@ using Moq;
 using Auth.MediatR.Users.Login;
 using Auth.MediatR.Users.LoginGoogle;
 using Auth.MediatR.Users.Logout;
+using Auth.MediatR.Users.RefreshToken;
 using Auth.Models.DTO;
 using Auth.Models.DTO.Users;
 using Auth.Models.MediatR.Users.ChangePassword;
@@ -382,6 +383,87 @@ namespace AuthService.Tests.Services
             reply.Should().NotBeNull();
             reply.IsSuccess.Should().BeFalse();
             reply.ErrorMessage.Should().Contain("Failed to revoke session.");
+        }
+
+        // ==========================================
+        // 6. RefreshToken Tests
+        // ==========================================
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        public async Task RefreshToken_WhenRefreshTokenEmpty_ReturnsFailedReply(string token)
+        {
+            // Arrange
+            var request = new RefreshTokenRequest { RefreshToken = token };
+
+            // Act
+            var reply = await _service.RefreshToken(request, _context);
+
+            // Assert
+            reply.Should().NotBeNull();
+            reply.IsSuccess.Should().BeFalse();
+            reply.ErrorMessage.Should().Be("Refresh token is required.");
+            _mediatorMock.Verify(m => m.Send(It.IsAny<RefreshTokenCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task RefreshToken_WhenValid_ReturnsSuccessReply()
+        {
+            // Arrange
+            var request = new RefreshTokenRequest { RefreshToken = "valid-refresh-token" };
+
+            var authResponse = new AuthResponseDto
+            {
+                Token = "new-jwt-token",
+                RefreshToken = "new-refresh-token",
+                ExpireAt = DateTime.UtcNow.AddMinutes(15),
+                User = new UserDto
+                {
+                    Id = 7,
+                    Name = "Jane",
+                    Surname = "Doe",
+                    Email = "jane@test.com",
+                    Login = "jane@test.com",
+                    Role = UserRole.User
+                }
+            };
+
+            _mediatorMock
+                .Setup(m => m.Send(It.IsAny<RefreshTokenCommand>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Result.Ok(authResponse));
+
+            // Act
+            var reply = await _service.RefreshToken(request, _context);
+
+            // Assert
+            reply.Should().NotBeNull();
+            reply.IsSuccess.Should().BeTrue();
+            reply.Token.Should().Be("new-jwt-token");
+            reply.RefreshToken.Should().Be("new-refresh-token");
+            reply.User.Should().NotBeNull();
+            reply.User.Id.Should().Be(7);
+            reply.User.Email.Should().Be("jane@test.com");
+            reply.User.Role.Should().Be(UserRole.User.ToString());
+        }
+
+        [Fact]
+        public async Task RefreshToken_WhenMediatorFails_ReturnsFailedReply()
+        {
+            // Arrange
+            var request = new RefreshTokenRequest { RefreshToken = "expired-refresh-token" };
+
+            _mediatorMock
+                .Setup(m => m.Send(It.IsAny<RefreshTokenCommand>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Result.Fail<AuthResponseDto>("Invalid or expired refresh token"));
+
+            // Act
+            var reply = await _service.RefreshToken(request, _context);
+
+            // Assert
+            reply.Should().NotBeNull();
+            reply.IsSuccess.Should().BeFalse();
+            reply.ErrorMessage.Should().Contain("Invalid or expired refresh token");
         }
     }
 }

@@ -5,6 +5,7 @@ using WebApiGetway.MediatR.Auth.ChangePassword;
 using WebApiGetway.MediatR.Auth.GoogleLogin;
 using WebApiGetway.MediatR.Auth.Login;
 using WebApiGetway.MediatR.Auth.Logout;
+using WebApiGetway.MediatR.Auth.RefreshToken;
 using WebApiGetway.MediatR.Auth.Register;
 using WebApiGetway.Models.Auth;
 
@@ -66,6 +67,20 @@ namespace WebApiGetway.Endpoints
 
                 var reply = await mediator.Send(new LogoutCommand(refreshToken), cancellationToken);
                 return reply.IsSuccess ? Results.Ok() : Results.BadRequest(reply.ErrorMessage);
+            });
+
+            group.MapPost("/refresh-token", async (
+                RefreshTokenHttpRequest request,
+                IMediator mediator,
+                CancellationToken cancellationToken) =>
+            {
+                if (string.IsNullOrWhiteSpace(request.RefreshToken))
+                {
+                    return Results.BadRequest("Refresh token is required.");
+                }
+
+                var reply = await mediator.Send(new RefreshTokenCommand(request), cancellationToken);
+                return ToAuthHttpResult(reply.IsSuccess, reply.ErrorMessage, reply.User, reply.Token, reply.RefreshToken, reply.ExpireAt);
             });
 
             group.MapPost("/change-password", async (

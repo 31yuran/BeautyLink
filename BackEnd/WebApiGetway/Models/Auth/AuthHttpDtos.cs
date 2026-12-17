@@ -17,6 +17,9 @@ namespace WebApiGetway.Models.Auth
     public record LogoutHttpRequest(
         string RefreshToken);
 
+    public record RefreshTokenHttpRequest(
+        string RefreshToken);
+
     public record ChangePasswordHttpRequest(
         int UserId,
         string CurrentPassword,
